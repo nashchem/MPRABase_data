@@ -1,0 +1,97 @@
+---
+title: "MPRABaseDb:Exploring the data"
+output: html_document
+author: Naresh Doni Jayavelu
+---
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+&nbsp;
+
+# Load libraries
+
+```{r load libraries, message=FALSE}
+library(tidyverse)
+# library(apird)
+library(kimma)
+library(RNAetc)
+library(gt)
+options(stringsAsFactors = FALSE)
+set.seed(100)
+```
+
+# define data directories
+```{r load data server, message=FALSE}
+box_loc <- "/Users/nareshdonijayavelu/Library/CloudStorage/Box-Box"
+baseDir <- file.path(box_loc, "Projects_Naresh/MPRABase_data")
+annoDir <- file.path(baseDir, "annotation")
+dataDir <- file.path(baseDir, "data")
+outDir <- file.path(baseDir, "output")
+codeDir <- file.path(baseDir, "code")
+
+
+```
+
+# read MPRABase Db
+```{r DEGs table, message=FALSE}
+
+# load the MPRA db
+library(DBI)
+library(RSQLite)
+
+con <- dbConnect(SQLite(), file.path(dataDir, "mprabase_v4_9.3.db"))
+
+
+
+```
+
+
+# explore the db
+```{r DEGs table, message=FALSE}
+# check which tables are present
+dbListTables(con)
+
+```
+
+
+# explore the db
+```{r DEGs table, message=FALSE}
+# explore column names
+dbListFields(con, "datasets")
+
+# 
+dbListFields(con, "designed_library")
+
+dbListFields(con, "element_score")
+
+
+```
+
+
+# explore the db
+```{r DEGs table, message=FALSE}
+
+designed_library_df <- dbReadTable(con, "designed_library")
+
+datasets_df <- dbReadTable(con, "datasets")
+
+
+element_score_df <- dbReadTable(con, "element_score")
+
+tt <- element_score_df %>%
+  filter(library_id == "DS0002-LID01")
+
+```
+
+
+
+
